@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8f9fa;
-  --foreground: #1a1a2e;
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --purple: #7C3AED;
+  --purple-light: #8B5CF6;
+  --purple-dark: #6D28D9;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -11,13 +19,13 @@ body {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .fade-in {
-  animation: fadeIn 0.3s ease-out;
+  animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes blink {
@@ -27,7 +35,19 @@ body {
 
 .cursor-blink::after {
   content: "▋";
-  animation: blink 0.8s infinite;
-  color: #6366f1;
-  font-size: 0.9em;
+  animation: blink 0.75s infinite;
+  color: #7C3AED;
+  font-size: 0.85em;
+  margin-left: 1px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
 }
